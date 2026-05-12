@@ -1,28 +1,47 @@
-class Universitas {
-  final String name;
-  final String domain;
-  final String webPages;
-  final String country;
-  final String alphaTwoCode;
-  final String stateProvince;
+class UniversitasResponse {
+  final String? name;
+  final List<String>? domains;
+  final List<String>? webPages;
+  final String? country;
+  final String? alphaTwoCode;
+  final String? stateProvince;
 
-  Universitas({
+  UniversitasResponse({
     required this.name,
-    required this.domain,
+    required this.domains,
     required this.webPages,
     required this.country,
     required this.alphaTwoCode,
     required this.stateProvince,
   });
 
-  factory Universitas.fromJson(Map<String, dynamic> json) {
-    return Universitas(
+  factory UniversitasResponse.fromJson(Map<String, dynamic> json) {
+    return UniversitasResponse(
       name: json['name'] ?? '',
-      domain: json['domain'] ?? '',
-      webPages: json['web_pages'] ?? '',
+      domains:
+          (json['domains'] as List<dynamic>?)
+              ?.map((e) => e.toString())
+              .toList() ??
+          [],
+      webPages:
+          (json['web_pages'] as List<dynamic>?)
+              ?.map((e) => e.toString())
+              .toList() ??
+          [],
       country: json['country'] ?? '',
       alphaTwoCode: json['alpha_two_code'] ?? '',
       stateProvince: json['state-province'] ?? '',
     );
   }
+
+  // factory UniversitasResponse.toEntity(UniversitasResponse response) {
+  //   return Universitas(
+  //     name: response.name,
+  //     domains: response.domains,
+  //     webPages: response.webPages,
+  //     country: response.country,
+  //     alphaTwoCode: response.alphaTwoCode,
+  //     stateProvince: response.stateProvince,
+  //   );
+  // }
 }
